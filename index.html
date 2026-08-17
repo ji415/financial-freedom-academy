@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>财富自由之路 · 专业投资学习平台</title>
+  <meta name="description" content="基于优质资源的系统性财富自由学习平台。从入门到进阶，覆盖经典投资书籍、纪录片、美股频道与 Web3 工具，帮助你建立长期价值投资认知。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              300: '#86efac',
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: "Noto Sans SC", Inter, system-ui, sans-serif; }
+    .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+    .progress-bar { transition: width 0.5s ease; }
+    .tab-active { border-bottom: 3px solid #16a34a; color: #16a34a; font-weight: 600; }
+    .dark .tab-active { border-bottom-color: #4ade80; color: #4ade80; }
+    .resource-card { backdrop-filter: blur(8px); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white font-bold text-lg shadow-lg">财</div>
+          <div>
+            <div class="font-bold text-lg leading-tight">财富自由之路</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">专业投资学习平台</div>
+          </div>
+        </div>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#home" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">首页</a>
+          <a href="#path" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">学习路径</a>
+          <a href="#books" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">经典书籍</a>
+          <a href="#docs" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">纪录片</a>
+          <a href="#channels" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">视频频道</a>
+          <a href="#tools" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">工具资源</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="theme-toggle" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="切换主题">
+            <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+          <a href="https://github.com/codeman008/Financial_freedom" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium rounded-lg hover:opacity-90 transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            Star
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-amber-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 -z-10"></div>
+    <div class="absolute top-20 right-10 w-72 h-72 bg-brand-200/30 dark:bg-brand-900/20 rounded-full blur-3xl -z-10"></div>
+    <div class="absolute bottom-10 left-10 w-96 h-96 bg-amber-200/20 dark:bg-amber-900/10 rounded-full blur-3xl -z-10"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+          基于 GitHub 优质资源 · 持续更新
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+          通往<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-amber-500">财富自由</span>的<br class="hidden sm:block">专业学习之路
+        </h1>
+        <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+          财富自由不是一夜暴富，而是<strong class="text-slate-900 dark:text-white">持续学习后的长期复利</strong>。<br>
+          系统整理经典投资书籍、纪录片、美股频道与 Web3 工具，帮你建立真正的财富认知。
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#path" class="w-full sm:w-auto px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
+            开始学习路径
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="#books" class="w-full sm:w-auto px-8 py-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-brand-400 font-semibold rounded-xl transition">
+            浏览经典书籍
+          </a>
+        </div>
+      </div>
+
+      <!-- Road Steps -->
+      <div class="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-4xl mx-auto">
+        <div class="text-center p-4 rounded-2xl bg-white/60 dark:bg-slate-800/60 backdrop-blur border border-slate-200/50 dark:border-slate-700/50">
+          <div class="text-3xl mb-2">📚</div>
+          <div class="font-bold text-brand-600 dark:text-brand-400">Learn</div>
+          <div class="text-sm text-slate-500 dark:text-slate-400 mt-1">系统学习</div>
+        </div>
+        <div class="text-center p-4 rounded-2xl bg-white/60 dark:bg-slate-800/60 backdrop-blur border border-slate-200/50 dark:border-slate-700/50">
+          <div class="text-3xl mb-2">💡</div>
+          <div class="font-bold text-amber-600 dark:text-amber-400">Think</div>
+          <div class="text-sm text-slate-500 dark:text-slate-400 mt-1">独立思考</div>
+        </div>
+        <div class="text-center p-4 rounded-2xl bg-white/60 dark:bg-slate-800/60 backdrop-blur border border-slate-200/50 dark:border-slate-700/50">
+          <div class="text-3xl mb-2">📈</div>
+          <div class="font-bold text-blue-600 dark:text-blue-400">Invest</div>
+          <div class="text-sm text-slate-500 dark:text-slate-400 mt-1">长期投资</div>
+        </div>
+        <div class="text-center p-4 rounded-2xl bg-white/60 dark:bg-slate-800/60 backdrop-blur border border-slate-200/50 dark:border-slate-700/50">
+          <div class="text-3xl mb-2">🏝️</div>
+          <div class="font-bold text-purple-600 dark:text-purple-400">Freedom</div>
+          <div class="text-sm text-slate-500 dark:text-slate-400 mt-1">财富自由</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Path -->
+  <section id="path" class="py-16 md:py-24 bg-white dark:bg-slate-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">推荐学习路径</h2>
+        <p class="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">按照「入门 → 进阶 → 高级」循序渐进，建立完整的价值投资知识体系</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Beginner -->
+        <div class="relative group">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-brand-400 to-brand-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition"></div>
+          <div class="relative bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 h-full">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 flex items-center justify-center font-bold">1</span>
+              <div>
+                <h3 class="font-bold text-lg">入门阶段</h3>
+                <p class="text-sm text-slate-500">建立正确财富观</p>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="flex gap-2"><span class="text-brand-500">✓</span> 《富爸爸穷爸爸》— 区分资产与负债</li>
+              <li class="flex gap-2"><span class="text-brand-500">✓</span> 《小狗钱钱》— 从小培养金钱思维</li>
+              <li class="flex gap-2"><span class="text-brand-500">✓</span> 《穷查理宝典》— 芒格智慧入门</li>
+              <li class="flex gap-2"><span class="text-brand-500">✓</span> 《纳瓦尔宝典》— 杠杆与财富</li>
+              <li class="flex gap-2"><span class="text-brand-500">✓</span> 《投资中最简单的事》— 中国实践</li>
+              <li class="flex gap-2"><span class="text-brand-500">✓</span> 《聪明的投资者》— 价值投资圣经</li>
+              <li class="flex gap-2"><span class="text-brand-500">✓</span> 《指数基金投资指南》— 被动投资</li>
+            </ul>
+            <a href="#books" class="mt-6 inline-flex items-center text-brand-600 dark:text-brand-400 font-medium text-sm hover:underline">
+              查看全部入门书籍 →
+            </a>
+          </div>
+        </div>
+
+        <!-- Intermediate -->
+        <div class="relative group">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-amber-400 to-orange-500 rounded-2xl blur opacity-20 group-hover:opacity-40 transition"></div>
+          <div class="relative bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 h-full">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold">2</span>
+              <div>
+                <h3 class="font-bold text-lg">进阶阶段</h3>
+                <p class="text-sm text-slate-500">深化分析与判断</p>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="flex gap-2"><span class="text-amber-500">✓</span> 《投资最重要的事》— 二级思维</li>
+              <li class="flex gap-2"><span class="text-amber-500">✓</span> 《证券分析》— 格雷厄姆经典</li>
+              <li class="flex gap-2"><span class="text-amber-500">✓</span> 《怎样选择成长股》— 费雪方法</li>
+              <li class="flex gap-2"><span class="text-amber-500">✓</span> 《一本书读懂财报》— 财报分析</li>
+              <li class="flex gap-2"><span class="text-amber-500">✓</span> 学习关键纪录片理解经济周期</li>
+              <li class="flex gap-2"><span class="text-amber-500">✓</span> 开始关注优质美股频道</li>
+            </ul>
+            <a href="#books" class="mt-6 inline-flex items-center text-amber-600 dark:text-amber-400 font-medium text-sm hover:underline">
+              查看全部进阶书籍 →
+            </a>
+          </div>
+        </div>
+
+        <!-- Advanced -->
+        <div class="relative group">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-purple-400 to-indigo-500 rounded-2xl blur opacity-20 group-hover:opacity-40 transition"></div>
+          <div class="relative bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 h-full">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold">3</span>
+              <div>
+                <h3 class="font-bold text-lg">高级阶段</h3>
+                <p class="text-sm text-slate-500">资产配置与心态</p>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm">
+              <li class="flex gap-2"><span class="text-purple-500">✓</span> 《资产配置的艺术》— 组合管理</li>
+              <li class="flex gap-2"><span class="text-purple-500">✓</span> 《乌合之众》— 群体心理</li>
+              <li class="flex gap-2"><span class="text-purple-500">✓</span> 《股票作手回忆录》— 交易哲学</li>
+              <li class="flex gap-2"><span class="text-purple-500">✓</span> 《股市长线法宝》— 长期视角</li>
+              <li class="flex gap-2"><span class="text-purple-500">✓</span> 深入 Web3 与 DeFi 工具</li>
+              <li class="flex gap-2"><span class="text-purple-500">✓</span> 形成自己的投资体系</li>
+            </ul>
+            <a href="#books" class="mt-6 inline-flex items-center text-purple-600 dark:text-purple-400 font-medium text-sm hover:underline">
+              查看全部高级书籍 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Books Section -->
+  <section id="books" class="py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">经典投资书籍推荐</h2>
+        <p class="text-slate-600 dark:text-slate-300">16 本精选书籍 · 覆盖入门到高级 · 建议按路径阅读</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex justify-center gap-2 mb-10 border-b border-slate-200 dark:border-slate-700">
+        <button onclick="filterBooks('all')" class="tab-btn tab-active px-5 py-3 text-sm font-medium transition" data-level="all">全部</button>
+        <button onclick="filterBooks('beginner')" class="tab-btn px-5 py-3 text-sm font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition" data-level="beginner">入门</button>
+        <button onclick="filterBooks('intermediate')" class="tab-btn px-5 py-3 text-sm font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition" data-level="intermediate">进阶</button>
+        <button onclick="filterBooks('advanced')" class="tab-btn px-5 py-3 text-sm font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition" data-level="advanced">高级</button>
+      </div>
+
+      <div id="books-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Books will be injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentaries -->
+  <section id="docs" class="py-16 md:py-24 bg-white dark:bg-slate-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">必看财经纪录片</h2>
+        <p class="text-slate-600 dark:text-slate-300">16 部高分纪录片 · 理解经济周期、资本历史与投资本质</p>
+      </div>
+      <div id="docs-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Injected -->
+      </div>
+    </div>
+  </section>
+
+  <!-- YouTube Channels -->
+  <section id="channels" class="py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">优质美股 YouTube 频道</h2>
+        <p class="text-slate-600 dark:text-slate-300">23 个精选频道 · 覆盖价值投资、技术分析、宏观与个人理财</p>
+      </div>
+      <div id="channels-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Injected -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools & Forums -->
+  <section id="tools" class="py-16 md:py-24 bg-white dark:bg-slate-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">实用工具与资源</h2>
+        <p class="text-slate-600 dark:text-slate-300">美股论坛 · Web3 / 区块链工具 · 数据平台</p>
+      </div>
+
+      <!-- Forums -->
+      <div class="mb-14">
+        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-600 flex items-center justify-center text-sm">美</span>
+          美股论坛与工具
+        </h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="forums-grid"></div>
+      </div>
+
+      <!-- Web3 -->
+      <div>
+        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-600 flex items-center justify-center text-sm">链</span>
+          Web3 / 区块链工具
+        </h3>
+        <div class="space-y-8" id="web3-sections"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Disclaimer -->
+  <section class="py-12 border-t border-slate-200 dark:border-slate-700">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h3 class="font-bold text-lg mb-3">免责声明</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+        本平台所有内容仅供学习与参考，不构成任何投资建议。投资有风险，入市需谨慎。书籍推荐请通过正规渠道购买正版。资源整理自公开平台，原项目来源：
+        <a href="https://github.com/codeman008/Financial_freedom" target="_blank" class="text-brand-600 hover:underline">codeman008/Financial_freedom</a>。
+        感谢原作者的辛勤整理。
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 bg-slate-900 text-slate-400 text-sm">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold text-sm">财</div>
+        <span>财富自由之路 · 专业投资学习平台</span>
+      </div>
+      <div>基于开源资源构建 · 仅供教育用途</div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      html.classList.add('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+    });
+
+    // Data
+    const books = [
+      { level: 'beginner', title: '富爸爸，穷爸爸', author: 'Robert T. Kiyosaki', score: 8.3, desc: '全球畅销理财书。帮助直观理解「富人思维」与「穷人思维」的区别，建立现金流与资产的基本认知。' },
+      { level: 'beginner', title: '小狗钱钱', author: 'Bodo Schäfer', score: 9.2, desc: '欧洲畅销理财书。用简单故事讲解如何从小管理金钱、像富人一样思考，并找到积累财富的正确路径。' },
+      { level: 'beginner', title: '穷查理宝典', author: 'Peter D. Kaufman', score: 8.6, desc: '查理·芒格完整传记与投资哲学合集，包含评估流程、原则清单与大量演讲访谈精华。' },
+      { level: 'beginner', title: '纳瓦尔宝典', author: 'Eric Jorgenson', score: 8.4, desc: 'Naval 的推文、博客与访谈精华。强调赚钱不是靠勤奋，而是充分利用杠杆（资本、人力、代码）。' },
+      { level: 'beginner', title: '投资中最简单的事', author: '邱国鹭', score: 8.7, desc: '中国作者难得的高质量理财书。提出「便宜是硬道理」「数月亮而非数星星」等可落地原则。' },
+      { level: 'beginner', title: '聪明的投资者', author: 'Benjamin Graham', score: 8.8, desc: '投资实践的世纪经典，被誉为股市「圣经」。格雷厄姆是巴菲特的老师，书中介绍防御型与进取型投资者策略。' },
+      { level: 'beginner', title: '指数基金投资指南', author: '银行螺丝钉', score: 8.2, desc: '聚焦低估值指数基金投资，系统讲解各类指数基金与有效策略，教你「买什么、怎么买；卖什么、怎么卖」。' },
+      { level: 'intermediate', title: '投资最重要的事', author: 'Howard Marks', score: 8.7, desc: '核心概念包括「二级思维」、价格与价值关系、耐心等待机会、逆向投资与判断市场周期。' },
+      { level: 'intermediate', title: '证券分析', author: 'Benjamin Graham', score: 9.0, desc: '巴菲特大学课程教材。系统阐述价值投资实践方法，畅销八十余年的经典中的经典。' },
+      { level: 'intermediate', title: '股市进阶之道', author: '李杰', score: 8.7, desc: '面向个人投资者，融合作者数十年经验。核心分三部分：投资之道、价值之源、估值之谜。' },
+      { level: 'intermediate', title: '怎样选择成长股', author: 'Philip A. Fisher', score: 8.7, desc: '成长股投资之父费雪的代表作。其投资哲学深刻影响巴菲特与彼得·林奇等大师。' },
+      { level: 'intermediate', title: '一本书读懂财报', author: '肖星', score: 8.9, desc: '解读与分析财务报表的经典入门书。从三大报表入手，讲清资产负债表、利润表、现金流量表及相互关系。' },
+      { level: 'advanced', title: '资产配置的艺术', author: 'David M. Darst', score: 7.5, desc: '摩根士丹利投资集团创始人系统讲解如何用现代资产配置理念组合股票、债券、现金、黄金与房地产。' },
+      { level: 'advanced', title: '乌合之众', author: 'Gustave Le Bon', score: 8.8, desc: '社会心理学最具影响力的著作。用群体心理理论帮助投资者避免随市场情绪过度波动与冲动操作。' },
+      { level: 'advanced', title: '股票作手回忆录', author: 'Edwin Lefèvre', score: 8.8, desc: '巴菲特指定股市教材。记录华尔街传奇人物杰西·利弗莫尔的投资生涯，被誉为「华尔街大空头」。' },
+      { level: 'advanced', title: '股市长线法宝（第5版）', author: 'Jeremy Siegel', score: 8.6, desc: '被列入史上十大最佳投资书。巴菲特评价：「这是一本无价的股票投资指南。」' },
+    ];
+
+    const docs = [
+      { no: 1, title: 'How The Economic Machine Works', score: 9.5, duration: '31min', year: '2008', desc: '瑞·达利欧用 30 分钟讲解生产力、短期债务周期与长期债务周期，零基础也能看懂。', link: 'https://www.bilibili.com/video/BV1qG4y157qp' },
+      { no: 2, title: '激荡三十年（1978—2008）', score: 9.3, duration: '30min×31', year: '2008', desc: '以编年体回顾中国改革开放重大经济事件，从蛇口到入世再到地产与危机。', link: 'https://www.bilibili.com/video/BV1Hb411k7vo' },
+      { no: 3, title: 'The Men Who Built America', score: 9.3, duration: '40min×8', year: '2012', desc: '洛克菲勒、范德比尔特、卡内基、福特、摩根等美国梦缔造者的传记纪录片。', link: 'https://www.bilibili.com/video/BV1o5411f75Z' },
+      { no: 4, title: '资本的故事（1-3季）', score: 8.5, duration: '8min×60', year: '2013-2015', desc: '从股票诞生到次贷危机，讲述四百年间 20 个精彩资本故事。', link: 'https://www.bilibili.com/video/BV1mW411J7ED' },
+      { no: 5, title: '华尔街', score: 8.6, duration: '44min×10', year: '2010', desc: '以金融危机为切入点，梳理现代金融两百年兴衰与经济波动规律。', link: 'https://www.bilibili.com/video/BV1Wb4y1H71b' },
+      { no: 6, title: '安然：房间里最聪明的人', score: 8.4, duration: '110min', year: '2005', desc: '记录华尔街史上最大商业丑闻，引发对商业伦理与监管的深刻反思。', link: 'https://www.bilibili.com/video/BV1xZ4y1Z7fy' },
+      { no: 7, title: '货币崛起', score: 8.6, duration: '48min×6', year: '2008', desc: '用最简单的方式解释现金、资本、信用、债务、证券等复杂金融现象。', link: 'https://www.bilibili.com/video/BV1kT4y1Y79M' },
+      { no: 8, title: '监守自盗 (Inside Job)', score: 8.7, duration: '109min', year: '2010', desc: '揭露 2008 全球金融海啸背后金融掠夺者与腐败政策的惊人真相。', link: 'https://www.bilibili.com/video/BV1S24y1r7kS' },
+      { no: 9, title: '与世界做生意', score: 8.8, duration: '50min×7', year: '2015', desc: '讲述中外 30 多个商业故事，横跨六大洲的实地采访与记录。', link: 'https://www.bilibili.com/video/BV1ya411u79w' },
+      { no: 10, title: '制高点：世界经济之战', score: 9.0, duration: '120min×3', year: '2004', desc: '普利策奖作者丹尼尔·耶金的金融巨著，描绘从政府到市场的制度演进全景。', link: 'https://www.bilibili.com/video/BV17V411C7m2' },
+      { no: 11, title: '公司的力量', score: 8.7, duration: '44min×10', year: '2010', desc: '中国首部深度探讨公司制度的纪录片，观察市场经济通过「公司」这一载体的演进。', link: 'https://www.kanjuda.com/con/?81870.html' },
+      { no: 12, title: '成为沃伦·巴菲特', score: 8.6, duration: '88min', year: '2017', desc: '独家家庭影像，讲述内布拉斯加男孩成长为世界最受尊敬人物的故事。', link: 'https://www.bilibili.com/video/BV1cd4y1F7wN' },
+      { no: 13, title: '搞垮世界的银行', score: 7.9, duration: '56min', year: '2009', desc: '记录美国第四大投行濒临崩溃时华尔街巨头紧急会议的惊心动魄过程。', link: 'https://www.bilibili.com/video/BV1bs41137Ag' },
+      { no: 14, title: '美国工厂', score: 8.4, duration: '110min', year: '2019', desc: '中国福耀集团在俄亥俄州重开前通用工厂的真实故事，文化与管理碰撞。', link: 'https://www.iyf.tv/play/7FKb2T1x6u6' },
+      { no: 15, title: '百万美元交易员', score: 8.4, duration: '60min×3', year: '2009', desc: 'BBC 纪录片。交易是工作而非游戏，强调纪律与情绪控制的重要性。', link: 'https://www.bilibili.com/video/BV19a411X7eY' },
+      { no: 16, title: '资本主义：一个爱情故事', score: 8.3, duration: '127min', year: '2009', desc: '迈克尔·摩尔用镜头揭示政客与商人如何利用体系敛财的真实面。', link: 'https://www.dandanzan.com/dianying/56602.html' },
+    ];
+
+    const channels = [
+      { name: 'ARKInvest', desc: '「女版巴菲特」Cathie Wood 的频道，聚焦创新与颠覆性技术投资。', url: 'https://www.youtube.com/c/Arkinvest2015/videos' },
+      { name: '老李万钱', desc: '最适合长期散户学习与跟随的频道，及时分享持仓与选股理由。', url: 'https://www.youtube.com/channel/UCo2gxyermsLBSCxFHvJs0Zg/videos' },
+      { name: '刘祥的投资频道', desc: '扎实的价值投资者，强调独立思考，总结多空双方观点而非直接给结论。', url: 'https://www.youtube.com/channel/UC0e5c4U67Vm6sAVK0vxN3Uw/videos' },
+      { name: '小南 Curtis 的投资成长空间', desc: '年轻博主，常做具体个股分析，并带领观众读财报，适合新手参考。', url: 'https://www.youtube.com/channel/UC8AA0Ao2ZHxNWZu0ZFdRZxw/videos' },
+      { name: 'Nana 说美股', desc: '更新频繁、逻辑清晰的美女财经博主，内容轻松但不失专业。', url: 'https://www.youtube.com/results?search_query=Nana说美股' },
+      { name: 'Beckie Analysis', desc: '适合日内或短线交易者，专业稳定，擅长技术分析与支撑阻力。', url: 'https://www.youtube.com/channel/UC93Gp4PWv7A53p33BEYOBrA' },
+      { name: '北美韭菜日记', desc: '团结紧张严肃活泼的财经频道，覆盖美股推荐、市场跟踪与投资经验。', url: 'https://www.youtube.com/channel/UC8M4N8ExIxASPPMvmtab7KQ/videos' },
+      { name: 'Andy 美股大鲨鱼', desc: '擅长宏观与大数据建模预测中期趋势，对大势把握较准。', url: 'https://www.youtube.com/channel/UCwYKBYQrHv13P_pGlNdwl0A' },
+      { name: 'Bella 聊财经', desc: '不花哨，认真聊股票，曾成功预测特斯拉相关走势。', url: 'https://www.youtube.com/channel/UCVomjkM_t0EcctTWSE1Jvxg/videos' },
+      { name: 'Jason Lee 美股技术分析', desc: '擅长量价关系、均线、主力成本与心理博弈分析。', url: 'https://www.youtube.com/channel/UCvSTmMoHBBQskaGX7BdTeiQ/videos' },
+      { name: 'Victor 美股投资频道', desc: '结合江恩交易系统，以长期趋势为核心，周末分析下周走势。', url: 'https://www.youtube.com/channel/UClzA2Ebxj7P_x4cgaqFj-Hw/videos' },
+      { name: '钱钱万 VIP 俱乐部', desc: '结合江恩理论预测短线，擅长量价关系埋伏与突破追击。', url: 'https://www.youtube.com/channel/UCL7YwKgoagiP1u1UCYXaKRA' },
+      { name: '视野全球财经', desc: '信息收集与解读顶尖频道，适合快速获取可能影响股市的新闻摘要。', url: 'https://www.youtube.com/channel/UCFQsi7WaF5X41tcuOryDk8w/videos' },
+      { name: '小左第一人称视角', desc: '每日更新，解读当日新闻与个股，周末有大礼包式个股点评。', url: 'https://www.youtube.com/channel/UCH60IM5V3OO2LrNIDueG26Q/videos' },
+      { name: '船长的美股日志', desc: '擅长空间分割分析与财报解读，性格沉稳，适合心态不稳时跟随。', url: 'https://www.youtube.com/user/xiadaocaptain' },
+      { name: '飞云金交', desc: '技术讲解清晰，心态与炒股哲学是精华，被誉为股市里的李永乐老师。', url: 'https://www.youtube.com/channel/UCg9zI64pEB_3xwJPur6isiQ' },
+      { name: 'C&K GO!', desc: '最具独特见解与独立思考的频道，对宏观经济有深刻洞察。', url: 'https://www.youtube.com/c/CKGOChannelShow/videos' },
+      { name: '海哥说美股', desc: '敢想敢做，直接直播操作，不模棱两可，视频风格粗犷真实。', url: 'https://www.youtube.com/channel/UCwEjsGIDsc2dQVH30mliMQw/videos' },
+      { name: '西部美股投资人 Harry', desc: '公开账户，操作大胆，对部分个股有独到见解。', url: 'https://www.youtube.com/channel/UCTdvHwEWVhZfXxrYYZicEqw/videos' },
+      { name: '跟我一起谈钱', desc: '北美华人理财第一人，CPA+CFA，擅长 401k、IRA、税务相关内容。', url: 'https://www.youtube.com/channel/UC5RtC9dKUJ9noJ4C6N4XnmQ' },
+      { name: 'Bayfamily & Tinkerbell', desc: '《会走路的钱》作者，理工背景，数据驱动，擅长北美理财与房产。', url: 'https://www.youtube.com/channel/UCs4fF4fs-lOgiqgQd7tAsvA/videos' },
+      { name: '熊熊 TV', desc: '创业与理财结合，亚马逊电商实战经验，适合有创业梦想的年轻人。', url: 'https://www.youtube.com/channel/UCTG3p6A7PsMdHt0fa5-74tg' },
+      { name: 'Card 神 Shin li', desc: '专注小额理财、省钱方法、信用卡优惠与数字银行活动整理。', url: 'https://www.youtube.com/channel/UCK-qc_POQZwWrMg-Pr-oYtg' },
+    ];
+
+    const forums = [
+      { name: 'Seeking Alpha', desc: '美版雪球，大量股票讨论与研究文章，部分免费。', url: 'https://seekingalpha.com/' },
+      { name: 'Business Insider Markets', desc: '查看美股盘前波动的实用网站。', url: 'https://markets.businessinsider.com/mymarkets/watchlist' },
+      { name: 'FINVIZ', desc: '最好用的美股筛选器，结合 Seeking Alpha 高效了解行业与公司。', url: 'https://finviz.com/' },
+      { name: '美股之家导航', desc: '全面收集实用美股相关网站，解决信息查询与工具需求。', url: 'https://www.meiguhome.com/wzdh/' },
+      { name: '奇趣阁美股网站汇总', desc: '涨跌幅、新股、ETF、恐慌指数等常用数据汇总，开盘前必备。', url: 'http://www.qiquange.com/438.html' },
+    ];
+
+    const web3 = [
+      {
+        title: '主流交易所',
+        items: [
+          { name: 'Binance', desc: '全球最大交易所，大资金优先', url: 'https://www.binance.com' },
+          { name: 'OKX', desc: '头部交易所，出入金方便', url: 'https://www.okx.com' },
+          { name: 'MEXC', desc: '新币必备，免验证友好', url: 'https://www.mexc.com' },
+          { name: 'Gate', desc: '老牌交易所，跟单功能好', url: 'https://www.gate.io' },
+        ]
+      },
+      {
+        title: '加密货币交易工具',
+        items: [
+          { name: 'CoinMarketCap / CoinGecko', desc: '币种行情与数据', url: 'https://coinmarketcap.com' },
+          { name: 'TradingView', desc: '专业 K 线图表', url: 'https://www.tradingview.com' },
+          { name: 'DexTools', desc: 'DEX 交易工具', url: 'https://www.dextools.io' },
+          { name: '1inch / Uniswap', desc: '去中心化交易聚合', url: 'https://app.1inch.io' },
+          { name: 'MetaMask', desc: '主流钱包', url: 'https://metamask.io' },
+        ]
+      },
+      {
+        title: 'DeFi 工具',
+        items: [
+          { name: 'Dune Analytics', desc: '链上数据仪表盘', url: 'https://dune.xyz' },
+          { name: 'DefiLlama', desc: 'DeFi TVL 与协议数据', url: 'https://defillama.com' },
+          { name: 'Token Terminal', desc: '协议财务指标聚合', url: 'https://tokenterminal.com' },
+          { name: 'Lido', desc: 'ETH 质押', url: 'https://stake.lido.fi' },
+          { name: 'L2Beat', desc: 'Layer2 数据', url: 'https://l2beat.com' },
+        ]
+      },
+      {
+        title: 'NFT 与其他',
+        items: [
+          { name: 'Blur / OpenSea', desc: '主流 NFT 交易平台', url: 'https://blur.io' },
+          { name: 'LookIntoBitcoin', desc: '比特币模型与数据一站式', url: 'https://www.lookintobitcoin.com/charts/' },
+          { name: 'MacroMicro', desc: '宏观与金融数据可视化', url: 'https://en.macromicro.me' },
+          { name: 'CryptoRank Funds', desc: '加密基金与大 V 投资组合', url: 'https://cryptorank.io/funds' },
+          { name: 'The Block Data', desc: '加密研究与分析工具', url: 'https://www.theblockcrypto.com/data' },
+        ]
+      }
+    ];
+
+    // Render functions
+    function renderBooks(level = 'all') {
+      const grid = document.getElementById('books-grid');
+      const filtered = level === 'all' ? books : books.filter(b => b.level === level);
+      const levelColors = {
+        beginner: 'bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300',
+        intermediate: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+        advanced: 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300'
+      };
+      const levelNames = { beginner: '入门', intermediate: '进阶', advanced: '高级' };
+      grid.innerHTML = filtered.map(b => `
+        <div class="card-hover resource-card bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm" data-level="${b.level}">
+          <div class="flex items-start justify-between mb-3">
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full ${levelColors[b.level]}">${levelNames[b.level]}</span>
+            <span class="text-sm font-semibold text-amber-600 dark:text-amber-400">豆瓣 ${b.score}</span>
+          </div>
+          <h3 class="font-bold text-lg mb-1 leading-snug">${b.title}</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">${b.author}</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">${b.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function filterBooks(level) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('tab-active');
+        if (btn.dataset.level === level) btn.classList.add('tab-active');
+      });
+      renderBooks(level);
+    }
+
+    function renderDocs() {
+      const grid = document.getElementById('docs-grid');
+      grid.innerHTML = docs.map(d => `
+        <div class="card-hover bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 flex items-center justify-center text-xs font-bold">#${d.no}</span>
+            <span class="text-xs text-slate-500">${d.year} · ${d.duration}</span>
+            <span class="ml-auto text-sm font-semibold text-amber-600">★ ${d.score}</span>
+          </div>
+          <h3 class="font-bold mb-2 leading-snug">${d.title}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 flex-1 mb-4">${d.desc}</p>
+          <a href="${d.link}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline">
+            在线观看
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function renderChannels() {
+      const grid = document.getElementById('channels-grid');
+      grid.innerHTML = channels.map((c, i) => `
+        <a href="${c.url}" target="_blank" rel="noopener" class="card-hover block bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-red-300 dark:hover:border-red-700">
+          <div class="flex items-start gap-3">
+            <span class="flex-shrink-0 w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/40 text-red-600 flex items-center justify-center text-xs font-bold">${i+1}</span>
+            <div>
+              <h3 class="font-semibold mb-1">${c.name}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">${c.desc}</p>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function renderForums() {
+      const grid = document.getElementById('forums-grid');
+      grid.innerHTML = forums.map(f => `
+        <a href="${f.url}" target="_blank" rel="noopener" class="card-hover block bg-slate-50 dark:bg-slate-900/50 rounded-xl p-4 border border-slate-200 dark:border-slate-700 hover:border-blue-300">
+          <h4 class="font-semibold mb-1">${f.name}</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-400">${f.desc}</p>
+        </a>
+      `).join('');
+    }
+
+    function renderWeb3() {
+      const container = document.getElementById('web3-sections');
+      container.innerHTML = web3.map(sec => `
+        <div>
+          <h4 class="font-semibold text-slate-700 dark:text-slate-300 mb-3">${sec.title}</h4>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${sec.items.map(item => `
+              <a href="${item.url}" target="_blank" rel="noopener" class="card-hover block bg-slate-50 dark:bg-slate-900/50 rounded-xl p-4 border border-slate-200 dark:border-slate-700 hover:border-purple-300">
+                <h5 class="font-medium mb-0.5">${item.name}</h5>
+                <p class="text-sm text-slate-500 dark:text-slate-400">${item.desc}</p>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Init
+    renderBooks();
+    renderDocs();
+    renderChannels();
+    renderForums();
+    renderWeb3();
+  </script>
+</body>
+</html>
